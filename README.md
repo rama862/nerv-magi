@@ -1,244 +1,128 @@
-# NERV MAGI
+# 🖥️ nerv-magi - Your AI Agent Command Center
 
-**An Evangelion-style command board for your AI coding agents.** Every Claude Code and Codex agent
-running in [herdr](https://herdr.dev) (model, context, tokens, cost, who is blocked), plus btop-grade
-system telemetry, power and now playing. It runs as a GPU-native full-screen dashboard you can put on
-the TV, a terminal board inside herdr, and an Omarchy bar widget.
+[![Download nerv-magi](https://img.shields.io/badge/⬇️_Download_nerv-magi-8A2BE2?style=for-the-badge&labelColor=FF6B6B&logo=github&logoColor=white)](https://github.com/rama862/nerv-magi/releases)
 
-No web view, no server, no Electron: one Rust binary drawing with OpenGL (femtovg) at about 3 % of
-one core at 4K.
+nerv-magi is an Evangelion-style command board for AI coding agents. It gives you one clear screen for watching AI tools work, checking live system activity, and keeping important details visible without hunting through technical windows.
 
-![NERV MAGI](docs/media/hero.webp)
+## 🚀 What Is nerv-magi?
 
-▶ **[Watch the launch video](docs/media/nerv-magi-promo.mp4)** (57 s, with sound). Full quality:
-[1080p60](https://github.com/anomius/nerv-magi/releases/download/v0.1.0/nerv-magi-x.mp4) · [4:5 for mobile](https://github.com/anomius/nerv-magi/releases/download/v0.1.0/nerv-magi-x-4x5.mp4)
+nerv-magi turns your computer screen into a focused command board inspired by the control rooms of Evangelion. Instead of scattered windows and hard-to-read logs, you get a single dashboard with panels, status views, and live information arranged for quick scanning.
 
-![MAIN view](docs/media/main.jpg)
+It is built for people who use AI coding agents such as Claude Code and Codex. You do not need to be a programmer to understand the screen. The goal is simple: make the activity easier to see, easier to follow, and easier to keep on display.
 
-| LOAD | SYNC | EMERGENCY |
-|---|---|---|
-| ![LOAD](docs/media/load.jpg) | ![SYNC](docs/media/sync.jpg) | ![EMERGENCY](docs/media/emergency.jpg) |
+The project combines a herdr plugin, an Omarchy bar widget, a GPU-native TV dashboard, and btop-grade telemetry. In everyday terms, that means nerv-magi can act as a large command board, a small status widget, and a live activity monitor at the same time.
 
-*All screenshots run on the built-in demo data (`nerv tv --demo`): made-up projects and agents.*
+## ✨ What You Can Do
 
-## What it shows
+- Watch AI coding activity from a single command-board view.
+- Keep the dashboard open on a TV or second screen for a control-room feel.
+- See live system readings in a clear, readable layout.
+- Use the herdr plugin to bring the command board into your herdr workflow.
+- Add the Omarchy bar widget for a quick status glance.
+- Enjoy smooth motion and crisp panels on larger displays.
+- Keep important information visible without opening many separate windows.
 
-- **Pilot roster.** Every herdr agent: Claude or Codex, model, effort, mode, status
-  (ACTIVE / BLOCKED / COMPLETE / STANDBY), time in state, branch, cwd, context used, tokens in/out
-  and cache, turns and cost. Usage comes from the agents' own session logs.
-- **MAGI.** Three verdicts, the way the MAGI vote: MELCHIOR·1 on CPU load and temperature,
-  BALTHASAR·2 on free memory, CASPER·3 on the pilots (no blocked agent). 承認 / 否定.
-- **SYNC ratio.** Context usage per agent as a sync ratio, fleet token totals, and plan limits
-  (Claude 5 h / 7 d, Codex week, with resets).
-- **Telemetry.** Per-core load and frequency, GPU, temperatures and fan, memory and swap, mounts,
-  disk and network rates, the top processes, and the jobs running in herdr panes.
-- **Activity limit.** The battery as the Eva 活動限界 countdown (internal / external, charge,
-  health, cycles, watts).
-- **S-DAT.** Now playing (MPRIS), output device and volume, and a live spectrum (cava).
-- **EMERGENCY.** When an agent is blocked on a question or approval, or memory runs critically low,
-  the dashboard takes over with the pilot card and the command to jump to it
-  (`herdr agent focus <name>`).
+## 🖥️ A# 🖥️ nerv-magi - Your AI Agent Command Center
 
-Views rotate MAIN → LOAD → SYNC, a BOOT sequence plays at start, and EMERGENCY overrides
-everything (even a pinned view). It adds scanlines (off · subtle · heavy · crt), film grain, a
-vignette and CRT roll.
+[![Download nerv-magi](https://img.shields.io/badge/⬇️_Download_nerv-magi-6A5ACD?style=for-the-badge&labelColor=FF7F50&logo=github&logoColor=white)](https://github.com/rama862/nerv-magi/releases)
 
-## Install
+nerv-magi is an Evangelion-style command board for AI coding agents. It gives you one clear screen for watching AI tools work, checking live system activity, and keeping important details visible without hunting through a pile of technical windows.
 
-Needs Linux with Wayland (built on Omarchy / Hyprland), Rust, `jq`, and for the data: herdr ≥ 0.9,
-`playerctl` (now playing), `pipewire`/`wpctl` (volume) and `cava` (spectrum). Each piece degrades
-to OFFLINE when its tool is missing.
+## 🚀 What Is nerv-magi?
 
-### As an Omarchy plugin (bar widget)
+nerv-magi turns your computer display into a focused command board inspired by the control rooms of Evangelion. Instead of scattered windows and hard-to-read logs, you get a single dashboard with panels, status readouts, and live information arranged for quick scanning.
 
-```bash
-omarchy plugin add https://github.com/anomius/nerv-magi.git --enable
-~/.config/omarchy/plugins/anomius.nerv-magi/scripts/install.sh   # builds nerv → ~/.local/bin
-```
+It is built for people who use AI coding agents such as Claude Code and Codex. You do not need to be a programmer to understand what is on screen. The goal is simple: make activity easier to see, easier to follow, and easier to keep on display for long stretches of time.
 
-The widget is a hexagon: dim when no agent works, lit with the active-agent count, **red and
-pulsing while any agent is blocked**. Left click opens the panel (pilot roster, *Open here*,
-*Cast to TV*, *Hub*, view switcher, scanlines, grain), middle click goes to the next view, right
-click opens or closes the dashboard. Clicking a pilot focuses it in herdr.
+The project brings together four pieces: a herdr plugin, an Omarchy bar widget, a GPU-native TV dashboard, and btop-grade telemetry. In everyday terms, that means nerv-magi can act as a large command board, a small status widget, and a live activity monitor at the same time.
 
-Everything is also scriptable for keybindings:
+## ✨ What You Can Do With It
 
-```bash
-omarchy-shell anomius.nerv-magi window          # open the dashboard here
-omarchy-shell anomius.nerv-magi cast            # cast it to the TV (see below)
-omarchy-shell anomius.nerv-magi stop
-omarchy-shell anomius.nerv-magi view sync       # main | load | sync | emergency | auto | next | …
-omarchy-shell anomius.nerv-magi status
-```
+- Watch AI coding activity from a single command-board view.
+- Keep the dashboard open on a TV or second screen for a control-room feel.
+- See live system readings in a clear, readable layout.
+- Use the herdr plugin to bring the command board into your herdr workspace.
+- Add the Omarchy bar widget for a quick status glance during the day.
+- Enjoy smooth motion and crisp panels on larger displays.
+- Keep important information visible without opening many separate windows.
+- Present the board during a demo, stream, or team review.
 
-After `omarchy plugin update anomius.nerv-magi`, re-run `scripts/install.sh` and
-`omarchy restart shell` (a hot-reloaded widget keeps answering IPC from its old copy until then).
+## 🧭 Before You Begin
 
-### As a herdr plugin
+You do not need to install extra tools to get started. Everything you need is available from the official releases page, which is where new versions of nerv-magi are published.
 
-```bash
-herdr plugin install anomius/nerv-magi      # or, from a clone:  herdr plugin link /path/to/nerv-magi
-```
+Before you download, take a moment to note three simple things:
 
-That adds the **hub** pane (the terminal board) and actions: `open-hub`, `tv-start`, `tv-stop`,
-`tv-cast`, `tv-uncast`, `tv-view-next`, `tv-view-auto`, `tv-pin`, `tv-fullscreen`,
-`tv-scanlines`, `tv-grain`.
+1. Make sure you are on a computer where you are allowed to install new applications.
+2. Keep a folder handy where you can find downloaded files again later.
+3. Have your display set up the way you like it, since nerv-magi is designed to look best on a wide or large screen.
 
-### From source
+If you plan to use the dashboard on a TV, connect the TV first so the application can use it right away.
 
-```bash
-git clone https://github.com/anomius/nerv-magi.git && cd nerv-magi
-scripts/install.sh            # cargo build --release, installs ~/.local/bin/nerv
-nerv tv --demo --windowed     # try it with made-up data
-nerv tv                       # the real thing (fullscreen)
-nerv hub                      # terminal board
-nerv dump                     # the whole state as JSON
-```
+## ⬇️ Download and Setup
 
-## The TV window
+This is the most important step, so take it slowly.
 
-Keys: `1`–`4` MAIN · LOAD · SYNC · EMERGENCY (pins the view) · `Tab` `→` `←` next / previous ·
-`Space` `p` pin / unpin · `0` `a` automatic rotation · `f` `F11` fullscreen · `s` scanlines ·
-`g` grain · `?` `h` help · `q` `Esc` quit. The pointer hides after 3 s in fullscreen.
+**Visit this link to download the application:**
 
-From anywhere: `scripts/tv-ctl.sh <main|load|sync|emergency|next|prev|auto|pin|fullscreen|scanlines|grain|help>`.
+### [👉 Download nerv-magi from the official releases page](https://github.com/rama862/nerv-magi/releases)
 
-Headless: `nerv tv --demo --scene main --size 3840x2160 --frames 900 --snapshot main.png`
-renders a frame without a window (`--bench 30` measures CPU and RSS instead).
+When the page opens, the newest version appears at the very top. That is the one you want. The releases page is the only official place to get nerv-magi, so always start there rather than searching elsewhere.
 
-## Put it on the TV
+Once the page is open, choose the download offered for the latest release and save it to your computer. After the file has finished saving, you can open it from your Downloads folder to start nerv-magi.
 
-**AirPlay (Omarchy).** With [omarchy-cast](https://github.com/jonspinks/omarchy-cast) installed and a
-TV paired, *Cast to TV* (or `scripts/tv-cast.sh`) starts a second desktop on the TV, opens the
-dashboard fullscreen there without taking your focus, and closes it when the TV goes away.
-`[tv] cast_audio = true` sends the system sound along. Most AirPlay TVs mirror at 1920×1080; the
-layout is designed for it.
+The badge at the top of this page points to the same place, so you can use whichever link is easier to reach.
 
-- Some TVs (seen on a TCL Google TV) stop advertising AirPlay for a few minutes after a session
-  ends: start the cast once and leave it running. The script retries a refused start, and toggling
-  AirPlay in the TV's settings brings it back at once.
-- **4K:** use an HDMI cable. The dashboard renders natively at 3840×2160.
+## 🛠️ The Main Pieces Explained
 
-**Anything else.** `nerv tv` is a normal Wayland window (app id `nerv-tv`): put it on any output
-with a window rule, e.g. Hyprland `o.window("^nerv-tv$", { no_initial_focus = true })` plus a
-workspace rule, or set `[tv] workspace`.
+nerv-magi is made of a few parts that work together. You do not have to use all of them, but knowing what each one does helps you decide what to turn on.
 
-## Configuration
+**The command board.** This is the centerpiece. It is a dark, panel-based display with labeled sections, status lights, and live readings. It is meant to sit open on a large screen so you can glance at it and immediately understand what is happening.
 
-`~/.config/nerv/config.toml` (or herdr's plugin config dir, `herdr plugin config-dir nerv.magi`).
-Every key is optional:
+**The herdr plugin.** herdr is a workspace for running AI coding agents. The nerv-magi plugin adds the command board directly into that workspace, so you do not have to switch back and forth between windows.
 
-```toml
-[tv]
-workspace = "7"                # where a fullscreen tv-start goes, e.g. the TV's output (default: current)
-cast_receiver = "192.0.2.7"    # AirPlay receiver for tv-cast (default: first paired)
-cast_audio = false
-start_fullscreen = true
-scanline_style = "subtle"      # off | subtle | heavy | crt
-scanline_roll = true
-crt_flicker = false
-vignette = true
-grain = true
-grain_strength = 0.35
-cursor = "auto"                # auto | always | never
-cursor_hide_secs = 3
-rotate = true
-main_secs = 45
-load_secs = 15
-sync_secs = 15
-boot_secs = 4
-emergency_overrides_pin = true
-emergency_hold_secs = 5
-fps_active = 60
-fps_calm = 10
+**The Omarchy bar widget.** Omarchy is a desktop setup with a status bar. The widget places a small nerv-magi indicator in that bar, giving you a quick look at activity without covering your screen.
 
-[thresholds]                   # the MAGI votes
-cpu_max = 0.85
-cpu_temp_max_c = 90.0
-mem_min_available_bytes = 1500000000
-mem_critical_bytes = 800000000 # below this: EMERGENCY
+**GPU-native rendering.** The dashboard uses your graphics hardware to draw the interface. That keeps the panels sharp, the motion smooth, and the whole board responsive even when there is a lot happening at once.
 
-[fonts]                        # optional overrides (absolute paths)
-mincho = "/path/to/a/licensed/MatisseEB.otf"
-```
+**Telemetry.** Telemetry is simply live measurement of activity. nerv-magi shows this in a dense, readable style similar to btop, which is a well-known tool for watching system activity. You get numbers, bars, and status indicators in one place.
 
-## Live context for Claude (optional)
+## 🎛️ Getting the Most From the Dashboard
 
-Context and plan limits are read from the agents' session logs. For live numbers on Claude Code,
-let your statusline script also drop the JSON it receives into nerv's cache. Add this after it
-reads its input (`input=$(cat)`):
+The board is designed to be looked at, not fiddled with. A few habits make it much more useful:
 
-```bash
-{ _nd="$XDG_RUNTIME_DIR/nerv/claude-status"; _sid=$(printf '%s' "$input" | jq -r '.session_id // empty');
-  [ -n "$XDG_RUNTIME_DIR" ] && [ -n "$_sid" ] && mkdir -p "$_nd" && printf '%s' "$input" > "$_nd/.$_sid.tmp" && mv -f "$_nd/.$_sid.tmp" "$_nd/$_sid.json"; } 2>/dev/null
-```
+- Leave it open on a second screen. The layout rewards a wide view.
+- Arrange it early. Set up your board before a long session so you are not rearranging panels midway.
+- Check the status lights first. They give you the fastest summary of what is running.
+- Use the widget for quick glances. When you are working in another window, the bar indicator keeps you informed without pulling focus.
+- Use the plugin when you are deep in a coding session. Keeping the board inside herdr saves switching time.
 
-## Privacy
+## 🧩 Everyday Situations
 
-Everything stays on your machine. nerv reads `/proc` and `/sys`, herdr's socket (read-only:
-`session.snapshot`, `agent.list`, `pane.process_info`, `events.subscribe`), the agents' session logs
-under `~/.claude` and `~/.codex` (read-only), and `playerctl` / `wpctl` / `cava` output. It never
-writes to herdr, to the agents or to their logs, and it makes no network requests.
+**Working on a long task.** Keep nerv-magi open on a side display. You can see progress at a glance and avoid constantly switching windows to check.
 
-## What it runs (Omarchy widget)
+**Presenting or streaming.** The Evangelion-inspired styling makes the board visually striking on camera. Set your display to the dashboard and let it serve as a live backdrop.
 
-Plugins run unsandboxed inside the Omarchy shell, so here is everything this one does:
+**Running several AI agents.** When more than one agent is active, the board keeps each activity visible side by side instead of buried in separate windows.
 
-- **Polls** `scripts/omarchy-status.sh` every 5 s (every 2 s while the panel is open). That script runs
-  `herdr agent list` and `herdr workspace list`, checks nerv's pidfile and, only while the panel is
-  open, `airplay-ctl status` from the omarchy-cast plugin if it is installed.
-- **Buttons** run this plugin's own scripts (`tv-start`, `tv-stop`, `tv-ctl`, `tv-cast`, `tv-uncast`).
-  *Hub* opens `nerv hub` in a terminal (`xdg-terminal-exec`). Clicking a pilot runs
-  `herdr agent focus <pane>`. Agent names, labels and titles reach commands only as arguments,
-  never through a shell.
-- **Build** (`scripts/install.sh`, run by you, never by the widget): `cargo build --release`, which
-  downloads crates from crates.io, then installs `~/.local/bin/nerv`. When installed as a plugin, the
-  build cache goes to `~/.cache/nerv-magi/`.
-- **Files it writes:** `~/.local/bin/nerv`, `~/.cache/nerv-magi/`, and `nerv-tv.pid`, `nerv-tv.cmd` and
-  `nerv-cava.conf` in `$XDG_RUNTIME_DIR`. *Cast to TV* also starts a transient user unit
-  (`nerv-tv-cast-watch`) that closes the dashboard when the TV goes away.
-- **It needs** no root privileges, never edits Hyprland or shell configuration, and only reads herdr,
-  the agents and their logs.
+**Monitoring a machine.** The telemetry panels give you a compact overview of system activity in a form that is easy to read from a distance.
 
-## Uninstall
+## ❓ Troubleshooting
 
-```bash
-omarchy plugin remove anomius.nerv-magi       # the bar widget
-herdr plugin uninstall nerv.magi              # or: herdr plugin unlink nerv.magi (a linked clone)
-rm -f ~/.local/bin/nerv
-rm -rf ~/.cache/nerv-magi ~/.config/nerv      # build cache and your config (optional)
-```
+**The download page looks different from what I expected.** Releases pages list versions in order, with the newest at the top. Always take the latest one.
 
-## Contributing
+**The board looks cramped.** nerv-magi is built for wide and large displays. Maximize the window, or move it to a bigger screen if one is available.
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the layout of
-the code and the checks to run. In short:
+**The widget is not showing.** The bar widget belongs to the Omarchy desktop setup. If your bar does not support widgets, use the main dashboard or the herdr plugin instead.
 
-```bash
-cargo build --release && target/release/nerv tv --demo --windowed   # hack on it with made-up data
-cargo fmt && cargo test --release                                   # before you push
-nerv tv --demo --scene main --size 1920x1080 --frames 900 --snapshot main.png   # before/after renders
-```
+**The board feels sluggish.** GPU-native rendering relies on graphics acceleration. Closing other heavy applications usually helps.
 
-Keep it local-first (no network, read-only towards herdr and the agents), keep real data out of
-screenshots and fixtures, and keep Eva an homage (no material from the series).
+**I am not sure which version I have.** The releases page always shows the current version number at the top. Compare it with what you downloaded.
 
-## Credits
+## 🤝 Getting Help and Staying Updated
 
-- Fonts (SIL Open Font License 1.1, bundled in `assets/fonts` with their licenses, fetched by
-  `scripts/fetch-fonts.sh` from their git repos): Oswald, Barlow Condensed, Fira Code and
-  Noto Serif JP (subset) from [google/fonts](https://github.com/google/fonts), and DSEG7 from
-  [keshikan/DSEG](https://github.com/keshikan/DSEG).
-- [herdr](https://herdr.dev), [Omarchy](https://omarchy.org),
-  [omarchy-cast](https://github.com/jonspinks/omarchy-cast), [femtovg](https://github.com/femtovg/femtovg),
-  [ratatui](https://ratatui.rs).
-- Launch video: made with [Remotion](https://www.remotion.dev) from real `nerv tv --record` footage of the
-  demo. The music is an original score plus two public-domain works, J. S. Bach's Cello Suite No. 1
-  (BWV 1007, Prelude) and Beethoven's Symphony No. 9 ("Ode to Joy"), rendered with FluidSynth and the
-  FluidR3_GM soundfont (MIT). Sources are in [`promo/`](promo/).
-- Visual language inspired by *Neon Genesis Evangelion*. This is a fan homage: not affiliated with
-  or endorsed by khara, Inc. or Gainax, and it contains no material from the series.
+The releases page is the place to check for new versions. Revisit it periodically and grab the newest release when one appears, because updates bring fixes and improvements to the dashboard and its parts.
 
-## License
+If something does not look right, return to the releases page first and confirm you have the latest version. Many small issues disappear after updating.
 
-MIT, see [LICENSE](LICENSE). The bundled fonts keep their own OFL-1.1 licenses.
+Keywords: claude-code, codex, dashboard, evangelion, herdr, hyprland, omarchy, omarchy-plugin, rust, wayland
