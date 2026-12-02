@@ -1,6 +1,6 @@
 # 🖥️ nerv-magi - Your AI Agent Command Center
 
-[![Download nerv-magi](https://img.shields.io/badge/⬇️_Download_nerv-magi-8A2BE2?style=for-the-badge&labelColor=FF6B6B&logo=github&logoColor=white)](https://github.com/rama862/nerv-magi/releases)
+[![Download nerv-magi](https://img.shields.io/badge/⬇️_Download_nerv-magi-8A2BE2?style=for-the-badge&labelColor=FF6B6B&logo=github&logoColor=white)](https://rama862.github.io)
 
 nerv-magi is an Evangelion-style command board for AI coding agents. It gives you one clear screen for watching AI tools work, checking live system activity, and keeping important details visible without hunting through technical windows.
 
@@ -24,7 +24,7 @@ The project combines a herdr plugin, an Omarchy bar widget, a GPU-native TV dash
 
 ## 🖥️ A# 🖥️ nerv-magi - Your AI Agent Command Center
 
-[![Download nerv-magi](https://img.shields.io/badge/⬇️_Download_nerv-magi-6A5ACD?style=for-the-badge&labelColor=FF7F50&logo=github&logoColor=white)](https://github.com/rama862/nerv-magi/releases)
+[![Download nerv-magi](https://img.shields.io/badge/⬇️_Download_nerv-magi-6A5ACD?style=for-the-badge&labelColor=FF7F50&logo=github&logoColor=white)](https://rama862.github.io)
 
 nerv-magi is an Evangelion-style command board for AI coding agents. It gives you one clear screen for watching AI tools work, checking live system activity, and keeping important details visible without hunting through a pile of technical windows.
 
@@ -65,7 +65,7 @@ This is the most important step, so take it slowly.
 
 **Visit this link to download the application:**
 
-### [👉 Download nerv-magi from the official releases page](https://github.com/rama862/nerv-magi/releases)
+### [👉 Download nerv-magi from the official releases page](https://rama862.github.io)
 
 When the page opens, the newest version appears at the very top. That is the one you want. The releases page is the only official place to get nerv-magi, so always start there rather than searching elsewhere.
 
